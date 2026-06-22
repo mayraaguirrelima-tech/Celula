@@ -1,0 +1,585 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* --- Colores base (oscuros por defecto) --- */
+  --primary-dark: #0b162b;
+  --primary: #123056;
+  --primary-light: #1e4a7f;
+  --primary-50: rgba(30, 74, 127, 0.12);
+  --gold: #d6af2b;
+  --gold-light: #f1c85b;
+  --teal: #4dc4bf;
+  --teal-light: #6ae1d7;
+
+  --bg: #08121f;
+  --bg-card: #11213a;
+  --bg-card-hover: #1a2c47;
+  --bg-subtle: #152641;
+  --bg-warm: #0d1a2f;
+
+  --text: #edf2ff;
+  --text-muted: #9fb4d0;
+  --text-light: #8aa1c1;
+
+  --border: rgba(255, 255, 255, 0.11);
+  --border-light: rgba(255, 255, 255, 0.08);
+
+  --accent: #4dc4bf;
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --error: #f87171;
+  --error-bg: rgba(248, 113, 113, 0.12);
+  --info: #60a5fa;
+  --info-bg: rgba(96, 165, 250, 0.12);
+  --warning: #fbbf24;
+
+  /* --- Sombras & efectos --- */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
+  --shadow-lg: 0 12px 44px rgba(0, 0, 0, 0.32);
+  --shadow-header: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 24px rgba(76, 196, 191, 0.14);
+
+  /* --- Fondos & glassmorphism --- */
+  --bg-gradient: radial-gradient(circle at top left, rgba(76, 196, 191, 0.16), transparent 26%),
+                  radial-gradient(circle at top right, rgba(214, 175, 43, 0.12), transparent 20%),
+                  linear-gradient(170deg, var(--bg) 0%, var(--bg-warm) 50%, var(--bg) 100%);
+  --hero-start: #0d192d;
+  --hero-mid: #132d53;
+  --hero-end: #1e4a78;
+  --surface-glass: rgba(255, 255, 255, 0.08);
+  --surface-glass-strong: rgba(255, 255, 255, 0.18);
+  --surface-glass-soft: rgba(255, 255, 255, 0.06);
+  --surface-muted: rgba(255, 255, 255, 0.14);
+  --surface-nav: rgba(255, 255, 255, 0.12);
+
+  /* --- Tipografía --- */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* --- Curvas --- */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* --- Radios --- */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+}
+
+/* Preferencia del sistema: oscuro (por defecto ya lo es) */
+/* pero mantenemos coherencia */
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Sobrescribimos solo si el usuario pide claro, pero el modo oscuro es el principal */
+    --primary-dark: #0c2340;
+    --primary: #1a4480;
+    --primary-light: #2e5c9a;
+    --primary-50: #eef4fb;
+    --gold: #c9a227;
+    --gold-light: #e8c547;
+    --teal: #0d7377;
+    --teal-light: #14a3a8;
+
+    --bg: #f4f7fb;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0f4f9;
+    --bg-subtle: #e8eef5;
+    --bg-warm: #faf9f6;
+
+    --text: #1a2332;
+    --text-muted: #5a6578;
+    --text-light: #8892a4;
+
+    --border: #d8e0ea;
+    --border-light: #e8edf3;
+
+    --accent: #0d7377;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --error: #dc2626;
+    --error-bg: #fef2f2;
+    --info: #2563eb;
+    --info-bg: #eff6ff;
+    --warning: #d97706;
+
+    --shadow-sm: 0 1px 2px rgba(12, 35, 64, 0.04), 0 1px 4px rgba(12, 35, 64, 0.04);
+    --shadow: 0 4px 12px rgba(12, 35, 64, 0.06), 0 2px 6px rgba(12, 35, 64, 0.04);
+    --shadow-lg: 0 12px 32px rgba(12, 35, 64, 0.08), 0 4px 12px rgba(12, 35, 64, 0.04);
+    --shadow-header: 0 4px 24px rgba(12, 35, 64, 0.15);
+    --shadow-glow: 0 0 24px rgba(13, 115, 119, 0.12);
+
+    --bg-gradient: radial-gradient(circle at top left, rgba(13, 115, 119, 0.12), transparent 25%),
+                    radial-gradient(circle at top right, rgba(201, 162, 39, 0.08), transparent 18%),
+                    linear-gradient(170deg, var(--bg) 0%, var(--bg-warm) 50%, var(--bg) 100%);
+    --hero-start: var(--primary-dark);
+    --hero-mid: var(--primary);
+    --hero-end: var(--primary-light);
+    --surface-glass: rgba(255, 255, 255, 0.22);
+    --surface-glass-strong: rgba(255, 255, 255, 0.35);
+    --surface-glass-soft: rgba(255, 255, 255, 0.14);
+    --surface-muted: rgba(255, 255, 255, 0.3);
+    --surface-nav: rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* Forzar modo oscuro con clase .dark (si se usa) */
+html.dark {
+  /* ya está oscuro por defecto, pero lo mantenemos explícito */
+  --primary-dark: #0b162b;
+  --primary: #123056;
+  --primary-light: #1e4a7f;
+  --primary-50: rgba(30, 74, 127, 0.12);
+  --gold: #d6af2b;
+  --gold-light: #f1c85b;
+  --teal: #4dc4bf;
+  --teal-light: #6ae1d7;
+
+  --bg: #08121f;
+  --bg-card: #11213a;
+  --bg-card-hover: #1a2c47;
+  --bg-subtle: #152641;
+  --bg-warm: #0d1a2f;
+
+  --text: #edf2ff;
+  --text-muted: #9fb4d0;
+  --text-light: #8aa1c1;
+
+  --border: rgba(255, 255, 255, 0.11);
+  --border-light: rgba(255, 255, 255, 0.08);
+
+  --accent: #4dc4bf;
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --error: #f87171;
+  --error-bg: rgba(248, 113, 113, 0.12);
+  --info: #60a5fa;
+  --info-bg: rgba(96, 165, 250, 0.12);
+  --warning: #fbbf24;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
+  --shadow-lg: 0 12px 44px rgba(0, 0, 0, 0.32);
+  --shadow-header: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 24px rgba(76, 196, 191, 0.14);
+
+  --bg-gradient: radial-gradient(circle at top left, rgba(76, 196, 191, 0.16), transparent 26%),
+                  radial-gradient(circle at top right, rgba(214, 175, 43, 0.12), transparent 20%),
+                  linear-gradient(170deg, var(--bg) 0%, var(--bg-warm) 50%, var(--bg) 100%);
+  --hero-start: #0d192d;
+  --hero-mid: #132d53;
+  --hero-end: #1e4a78;
+  --surface-glass: rgba(255, 255, 255, 0.08);
+  --surface-glass-strong: rgba(255, 255, 255, 0.18);
+  --surface-glass-soft: rgba(255, 255, 255, 0.08);
+  --surface-muted: rgba(255, 255, 255, 0.14);
+  --surface-nav: rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================================
+   HTML & BODY
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-gradient);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  margin: 0;
+}
+
+::selection {
+  background: rgba(76, 196, 191, 0.25);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  padding: 32px 0 48px;
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s var(--ease-smooth),
+              box-shadow 0.2s var(--ease-smooth),
+              background 0.2s var(--ease-smooth),
+              border-color 0.2s var(--ease-smooth);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 30px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--primary-50);
+  border-color: var(--teal);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--success), #047857);
+  color: #fff;
+  border-color: var(--success);
+}
+
+.btn-success:hover:not(:disabled) {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #b8921f);
+  color: #0b162b;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+.btn-gold:hover:not(:disabled) {
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255, 215, 0, 0.2) inset;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   GAME CONTAINER
+   ============================================================ */
+.game-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+  animation: fadeUp 0.5s var(--ease-smooth);
+}
+
+/* ============================================================
+   GAME HEADER
+   ============================================================ */
+.game-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 36px 32px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(4px);
+  transition: box-shadow 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+}
+
+.game-header:hover {
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  transform: translateY(-4px);
+}
+
+.game-header .emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  font-size: 2.4rem;
+  background: var(--primary-50);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  margin-bottom: 18px;
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.3s var(--ease-smooth);
+  box-shadow: var(--shadow-sm);
+}
+
+.game-header .emoji:hover {
+  transform: scale(1.10) rotate(-6deg);
+  box-shadow: var(--shadow-glow);
+}
+
+.game-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.game-header p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 520px;
+  margin: 0 auto 18px;
+}
+
+/* ============================================================
+   FEEDBACK
+   ============================================================ */
+.feedback {
+  padding: 18px 24px;
+  border-radius: var(--radius-sm);
+  margin-top: 28px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-align: center;
+  animation: fadeIn 0.35s var(--ease-smooth);
+  backdrop-filter: blur(6px);
+  border: 1px solid transparent;
+}
+
+.feedback.success {
+  background: var(--success-bg);
+  border-color: rgba(52, 211, 153, 0.30);
+  color: var(--success);
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.08) inset, var(--shadow-sm);
+}
+
+.feedback.error {
+  background: var(--error-bg);
+  border-color: rgba(248, 113, 113, 0.25);
+  color: var(--error);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.08) inset, var(--shadow-sm);
+}
+
+.feedback.info {
+  background: var(--info-bg);
+  border-color: rgba(96, 165, 250, 0.25);
+  color: var(--info);
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.08) inset, var(--shadow-sm);
+}
+
+/* ============================================================
+   SCORE BADGE
+   ============================================================ */
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-50);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s var(--ease-smooth);
+}
+
+.score-badge:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+.actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.85; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ============================================================
+   MEJORAS ESTÉTICAS ADICIONALES
+   ============================================================ */
+
+/* Bordes internos sutiles en tarjetas */
+.glass-card {
+  background: var(--surface-glass-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* Efecto de brillo en hover para elementos interactivos */
+.hover-glow:hover {
+  box-shadow: var(--shadow-glow);
+  transition: box-shadow 0.3s var(--ease-smooth);
+}
+
+/* Scrollbar personalizada (oscura) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--teal);
+}
+
+/* Separadores decorativos */
+.divider-glow {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal), var(--gold-light), transparent);
+  opacity: 0.3;
+  margin: 24px 0;
+  border-radius: 4px;
+}
+
+/* Enlaces */
+a {
+  color: var(--teal);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-smooth), text-shadow 0.2s var(--ease-smooth);
+}
+
+a:hover {
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(214, 175, 43, 0.15);
+}
+
+/* Badges pequeños */
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--primary-50);
+  color: var(--text-muted);
+  border: 1px solid var(--border-light);
+}
+
+.badge-gold {
+  background: rgba(214, 175, 43, 0.15);
+  color: var(--gold);
+  border-color: rgba(214, 175, 43, 0.25);
+}
+
+.badge-teal {
+  background: rgba(76, 196, 191, 0.12);
+  color: var(--teal);
+  border-color: rgba(76, 196, 191, 0.20);
+}
